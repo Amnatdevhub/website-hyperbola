@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ไฮเพอร์โบลา (Hyperbola)</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f7fc;
+    scroll-behavior:smooth;
+}
+
+/* HERO */
+.hero{
+    background:linear-gradient(135deg,#7c3aed,#2563eb);
+    color:white;
+    text-align:center;
+    padding:100px 20px;
+}
+
+nav{
+    background:#4f46e5;
+    text-align:center;
+    padding:15px;
+}
+
+nav a{
+    color:white;
+    margin:0 15px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+section{
+    max-width:1000px;
+    margin:80px auto;
+    padding:50px;
+    border-radius:20px;
+    background:white;
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s ease;
+}
+
+section.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.dark{
+    background:#1e293b;
+    color:white;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+.math{
+    background:#e0e7ff;
+    padding:10px 20px;
+    border-radius:10px;
+    display:inline-block;
+    margin:15px 0;
+    font-family:monospace;
+}
+
+.grid{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:250px;
+}
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+    <h1>ไฮเพอร์โบลา (Hyperbola)</h1>
+    <p>กราฟของภาคตัดกรวยชนิดหนึ่ง</p>
+</header>
+
+<nav>
+    <a href="#about">ความหมาย</a>
+    <a href="#equation">สมการ</a>
+    <a href="#graph">ลักษณะกราฟ</a>
+    <a href="#example">ตัวอย่าง</a>
+</nav>
+
+<section id="about" class="reveal">
+    <h2>ไฮเพอร์โบลาคืออะไร?</h2>
+    <p>
+    ไฮเพอร์โบลา คือ เซตของจุดบนระนาบที่มีผลต่างของระยะทางจากจุดคงที่ 2 จุด 
+    (เรียกว่า โฟกัส) มีค่าเท่ากันเสมอ
+    </p>
+</section>
+
+<section id="equation" class="reveal dark">
+    <h2>สมการของไฮเพอร์โบลา</h2>
+    <div class="math">(x - h)² / a² - (y - k)² / b² = 1</div><br>
+    <div class="math">(y - k)² / a² - (x - h)² / b² = 1</div>
+    <p>ความสัมพันธ์สำคัญ: c² = a² + b²</p>
+</section>
+
+<section id="graph" class="reveal">
+    <h2>ลักษณะของกราฟ</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>เปิดซ้าย–ขวา</h3>
+            <img src="img/a.jpg">
+        </div>
+        <div class="card">
+            <h3>เปิดขึ้น–ลง</h3>
+            <img src="img/b.jpg">
+        </div>
+    </div>
+</section>
+
+<section id="example" class="reveal dark">
+    <h2>ตัวอย่าง</h2>
+
+    <h3>ตัวอย่างที่ 1</h3>
+    <div class="math">x²/9 - y²/16 = 1</div>
+    <p>จุดศูนย์กลาง (0,0)</p>
+    <p>จุดยอด (±3,0)</p>
+    <p>โฟกัส (±5,0)</p>
+
+    <h3>ตัวอย่างที่ 2</h3>
+    <div class="math">(y - 1)²/4 - (x + 2)²/9 = 1</div>
+    <p>จุดศูนย์กลาง (-2,1)</p>
+    <p>เปิดขึ้น-ลง</p>
+
+</section>
+
+<footer>
+    ผู้จัดทำ: นาย อำนาจ บุตรโท
+</footer>
+
+<script>
+const sections = document.querySelectorAll("section");
+
+function reveal(){
+    const trigger = window.innerHeight * 0.85;
+    sections.forEach(sec=>{
+        const top = sec.getBoundingClientRect().top;
+        if(top < trigger){
+            sec.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("scroll", reveal);
+window.addEventListener("load", reveal);
+</script>
+
+</body>
+</html>
